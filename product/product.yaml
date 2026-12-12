@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Find a lightest partition of a weighted undirected graph"
+summary: "Work on reproducibly generated graphs with 40 to 60 vertices. A deterministic Stoer-Wagner verifier computes the optimal weight independently and accepts any partition attaining it."
+highlights:
+  - "Three runnable families: planted, disconnected, and tied"
+  - "Positive integer edge weights and exact integer grading"
+  - "Complementary sides and distinct tied optima are accepted"
+steps:
+  - "Inspect the graph or analyze it with Python"
+  - "Save one nonempty proper side in cut.json"
+  - "Submit the side for comparison with the global minimum weight"

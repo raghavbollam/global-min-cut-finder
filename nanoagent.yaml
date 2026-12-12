@@ -1,0 +1,42 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: global-min-cut-finder
+name: Global Minimum Cut Finder
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  read_graph:
+    description: Read the seeded graph's node list and undirected weighted edges.
+  run_python:
+    description: Run Python on the same graph JSON via stdin. Print the result to stdout.
+  submit_cut:
+    description: Write a structurally valid side to cut.json and return the task output; this does not certify optimality.
+
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  find-global-min-cut:
+    description: Partition a seeded weighted undirected graph so the total weight of edges crossing the partition is minimal.
+    runner: agent
+    tools: [read_graph, run_python, submit_cut]
+    reference: null
+    instructions: |-
+      Use the original seed, node_count, and family throughout. read_graph gives
+      nodes (string IDs) and edges (u, v, weight). Each undirected edge appears
+      once. run_python receives the same graph via json.load(sys.stdin), so do
+      not copy the edge list into code. Python's standard library is available.
+
+      Find a nonempty proper subset of nodes minimizing the sum of weights of
+      edges with exactly one endpoint in the subset. Any optimum is accepted:
+      either side, and any tied partition. A disconnected graph has minimum
+      weight zero. Use submit_cut with the original task and your list of unique
+      IDs to save cut.json. Then pass its returned side to NanoAgent's submit.
