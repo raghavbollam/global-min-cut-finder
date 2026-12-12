@@ -46,6 +46,22 @@ two cuts of equal weight need not have the same edges.
 
 ## Layout
 
+```text
+.
+├── nanoagent.yaml
+├── contract.py
+├── README.md
+├── LICENSE
+├── pyproject.toml
+├── uv.lock
+├── .env
+├── src/plugin/
+├── tests/
+├── ui/
+├── product/
+└── verifier/
+```
+
 `nanoagent.yaml` declares the task and tools; `contract.py` defines their JSON
 interfaces. `src/plugin/` contains the MCP server and tool implementations,
 `verifier/` the generator, cut oracle, and grading logic, and `tests/` the
